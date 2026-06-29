@@ -1,0 +1,35 @@
+# 代理（注释后则为本地直连）
+proxy:
+#  host: 127.0.0.1
+#  port: 7890
+
+# 本地监听
+listen:
+  host: 0.0.0.0
+  port: 8888
+
+# 直连白名单（匹配则绕过代理）
+direct:
+  - "127.0.0.1"
+  - "localhost"
+  - "10.0.0.0/8"
+  - "172.16.0.0/12"
+  - "192.168.0.0/16"
+  - "*.local"
+
+# URL 路径替换规则（匹配则直接转发至目标，绕过上游代理）
+replaces:
+  - match: /openai/
+    target:
+      host: api.openai.com
+      port: 443
+  - match: /deepseek/
+    target:
+      host: api.deepseek.com
+      port: 443
+
+logging:
+  app_name: xproxy
+  level: INFO
+  log_dir: logs
+  console: true
